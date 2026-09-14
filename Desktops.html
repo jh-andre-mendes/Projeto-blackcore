@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desktops - Blackcore</title>
+    <link rel="icon" type="image/png" href="Imagens/logo.png">
+    <link rel="stylesheet" href="CSS/Estilo-Pcs.css">
+
+
+</head>
+
+<body>
+    <header>
+        <a href="index.php" class="logo-link">
+            <img src="Imagens/logo.png" alt="Logo Blackcore">
+        </a>
+        <h2>Blackcore - Desktops</h2>
+    </header>
+
+    <main>
+        <h2>Desktops em Destaque</h2>
+
+        <section class="produtos">
+
+            <form method="POST" action="id.php">
+                <input type="hidden" name="id" value="1">
+                 <button type="submit" class="produto-btn">
+                    <img src="Imagens/1.jpg" alt="Desktop Gamer Ryzen">
+                    <h3>Desktop Gamer Ryzen 7</h3>
+                    <p>Processador Ryzen 7, 16GB RAM, SSD 1TB, Placa RTX 4060 — ideal para jogos e produtividade.</p>
+                    <div class="produto-footer">
+                        <div class="preco">
+                            <strong>
+                                R$ 7.200,00
+                            </strong>
+                        </div>
+                    </div>
+                </button>
+            </form>
+
+            <form method="POST" action="id.php">
+                <input type="hidden" name="id" value="6">
+                <button type="submit" class="produto-btn">
+                    <img src="Imagens/6.jpg" alt="Desktop Office">
+                    <h3>Desktop Office Pro</h3>
+                    <p>Intel i5, 8GB RAM, SSD 512GB — desempenho e eficiência para uso profissional e empresarial.</p>
+                    <div class="produto-footer">
+                        <div class="preco">
+                            <strong>
+                                R$ 3.000,00
+                            </strong>
+                        </div>
+                    </div>
+                </button>
+            </form>
+
+            <form method="POST" action="id.php">
+                <input type="hidden" name="id" value="9">
+                <button type="submit" class="produto-btn">
+                    <img src="Imagens/9.jpg" alt="Mini PC Blackcore">
+                    <h3>Mini PC Blackcore</h3>
+                    <p>Compacto, silencioso e potente — perfeito para escritórios e espaços reduzidos.</p>
+                    <div class="produto-footer">
+                        <div class="preco">
+                            <strong>
+                                R$ 1.800,00
+                            </strong>
+                        </div>
+                    </div>
+                </button>
+            </form>
+
+        </section>
+
+        <a href="index.php#produtos" class="voltar">← Voltar para Tela Inicial</a>
+    </main>
+
+
+    <footer>
+        © 2026 Blackcore - Todos os direitos reservados.
+    </footer>
+</body>
+
+</html>

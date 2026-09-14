@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+    font-family: 'Poppins', sans-serif;
+}
+
+body{ 
+
+   margin: 0;
+    padding: 0;
+    background-color: #f0f2f5; 
+    color: #1c1e21;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.verication{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.verication img{
+    height: 25px;
+    width: 30px;
+}
+
+#cabeca{
+    display: flex;
+    justify-content: space-between;;
+    align-items: center;
+    align-content: center;
+    background-color: rgba(0, 0, 0, 0.466);
+    width: 100%;
+    height: 50px;
+    position: fixed; 
+    top: 0;
+    
+}
+
+
+.logi{
+    margin-left: 20px;
+    margin-right: 20px;
+    background-color: blue;
+    border-radius: 15px;
+    padding: 5px;
+    margin-top: 5px;
+    font-size: 1.1em;
+}
+
+.card_form{
+   margin-top: 90px;
+    margin-bottom: 40px;
+    background: #ffffff;
+    border: 1px solid #dddfe2;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1), 0 8px 16px rgba(0,0,0,0.06);
+    width: 400px;
+    max-width: 90vw;
+    padding: 24px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.card_form h2{
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.4em;
+    margin-bottom: 20px;
+    color: #1c1e21;
+    letter-spacing: 0.8px;
+}
+
+.card_form label{
+     margin: 5px;
+    font-weight: 500;
+    font-size: 13px;
+    color: #606770;
+}
+
+
+.form input{
+    margin: 5px;
+    width: 90%;
+    border: 2px inset rgb(67, 67, 143);
+    border-radius: 15px;
+    padding: 15px;
+    outline: none;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+
+
+.butao{
+    text-align: right;
+    margin-right: 20px;
+}
+
+
+.botao{
+    width: 100%;
+    margin-top: 3px;
+    background: #2f6baa;
+    color: #ffffff;
+    border: none;
+    padding: 14px;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:transform 0.2s, box-shadow 0.2s;
+}
+
+.botao:hover{
+    background: darkblue;
+}
+
+
+.criaconta {
+    text-align: center;
+    padding-bottom: 10px;
+    margin-top: 10px;
+}
+/* p para não quebrar linha*/
+.criaconta p {
+    display: inline;
+    margin: 0 5px;
+}
+.criaconta a {
+    color: #1877f2;
+    text-decoration: none;
+    font-weight: 600;
+}
+.criaconta a:hover{
+    color: rgb(58, 58, 165);
+    text-decoration: underline;
+    color: #166fe5;
+}
+
+.footer{
+      background: #f0f2f5;    
+    color: #606770;           
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    border-top: 1px solid #dddfe2;
+}
+    
+.footer ul{
+    list-style: none;  
+    text-align: center;  
+    
+}
+
+.footer a{
+    text-decoration: none;
+    color: white;
+}
+
+#credits{
+     text-align: center;
+    margin: 0;
+    height: 50px;
+    width: 100%;
+    font-size: larger;
+    font-weight: 800;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    background-color: #000000;
+    transform: translate( 0, 1000px );
+}

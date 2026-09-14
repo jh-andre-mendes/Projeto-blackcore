@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cadastrar-me - Blackcore</title>
+    <link rel="stylesheet" href="CSS/cadastro2.css" />
+    <link rel="icon" type="image/png" href="Imagens/logo.png" />
+  </head>
+  <body>
+    <div class="cadastro">
+      <form action="cadastro2.php" method="POST" id="emailForm">
+        <div class="card_form">
+          <h2>Cadastrar-me</h2>
+
+          <div class="form">
+            <label>Email</label><br />
+            <input
+              id="emailInput"
+              type="email"
+              name="Email"
+              placeholder="email"
+              required
+            /><br /><br />
+
+            <label>Senha</label><br />
+            <input
+              type="password"
+              name="senha"
+              placeholder="senha"
+              required
+            /><br />
+          </div>
+
+          <br />
+          <p id="resultMessage" style="color: red; font-size: 13px"></p>
+          <div class="butao">
+            <input
+              type="submit"
+              name="Cadastrar"
+              value="Cadastrar"
+              class="botao"
+            />
+          </div>
+          <br />
+          <div class="criaconta">
+            <p>Já tem uma conta?</p>
+            <a href="login.html">Entrar</a>
+          </div>
+        </div>
+      </form>
+    </div>
+    <footer>
+      <p>
+        © 2026 Blackcore - Tecnologia e Inovação. Todos os direitos reservados.
+      </p>
+    </footer>
+  </body>
+</html>

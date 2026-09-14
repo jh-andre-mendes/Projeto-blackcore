@@ -1,0 +1,197 @@
+/* =========================
+   EDITAR PERFIL - ESTILO CORELAB INDEX
+========================= */
+
+:root {
+    --azul: #3A6EA5;
+    --azul-escuro: #1E3A5F;
+    --azul-claro: #EAF2FB;
+    --branco: #ffffff;
+    --cinza: #f4f6f9;
+    --sombra: rgba(0, 0, 0, 0.15);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+    background: var(--cinza);
+    color: #333;
+}
+
+/* HEADER */
+header {
+    background-image: url("../Imagens/banner principal.png");
+    color: var(--branco);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    box-shadow: 0 2px 8px var(--sombra);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+header img {
+    width: 130px;
+    transition: 0.3s;
+}
+
+header img:hover {
+    transform: scale(1.05);
+}
+
+header .btn-sair {
+    background: rgba(255,255,255,0.15);
+    color: var(--branco);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+header .btn-sair:hover {
+    background: rgba(255,255,255,0.35);
+}
+
+/* CONTAINER */
+.container {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+.container h2 {
+    text-align: center;
+    color: var(--azul-escuro);
+    font-size: 2.2em;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.container h2::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: var(--azul);
+    margin: 12px auto 0;
+    border-radius: 2px;
+}
+
+/* GRID */
+.perfil-grid {
+    display: flex;
+    justify-content: center;
+}
+
+/* CARD */
+.perfil-grid .card {
+    background: var(--branco);
+    width: 450px;
+    padding: 40px 35px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px var(--sombra);
+    transition: 0.3s ease, box-shadow 0.3s ease;
+}
+
+.perfil-grid .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+}
+
+/* FORM */
+.perfil-grid label {
+    display: block;
+    margin-top: 18px;
+    font-weight: 600;
+    color: var(--azul-escuro);
+}
+
+.perfil-grid input {
+    width: 100%;
+    padding: 14px;
+    margin-top: 6px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.perfil-grid input:focus {
+    border-color: var(--azul);
+    outline: none;
+    box-shadow: 0 0 8px rgba(58,110,165,0.3);
+}
+
+/* BOTÃO */
+.perfil-grid button {
+    width: 100%;
+    margin-top: 25px;
+    background: var(--azul);
+    color: var(--branco);
+    border: none;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.perfil-grid button:hover {
+    background: var(--azul-escuro);
+    transform: scale(1.03);
+}
+
+/* MENSAGEM DE SUCESSO */
+.msg {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    padding: 14px 18px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    animation: slideIn 0.5s ease-out;
+}
+
+/* ANIMAÇÃO POPUP */
+@keyframes slideIn {
+    from { transform: translateY(-20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* RODAPÉ */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+    margin-top: 40px;
+}
+
+footer p {
+    opacity: 0.9;
+}
+
+/* RESPONSIVO */
+@media (max-width: 500px) {
+    .perfil-grid .card {
+        width: 100%;
+        padding: 30px 20px;
+    }
+
+    header {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+}

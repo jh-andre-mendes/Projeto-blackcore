@@ -1,0 +1,402 @@
+:root {
+  --azul: #3a6ea5;
+  --azul-escuro: #1e3a5f;
+  --azul-claro: #eaf2fb;
+  --branco: #ffffff;
+  --cinza: #f5f7fa;
+  --sombra: rgba(0, 0, 0, 0.15);
+  --azul-neon: #4a8fff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+  background: var(--cinza);
+  color: #333;
+  scroll-behavior: smooth;
+  margin: 0;
+}
+
+button {
+  cursor: pointer;
+}
+
+header {
+  background-image: url("../Imagens/banner principal.png");
+  color: var(--branco);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 60px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 8px var(--sombra);
+}
+
+header img {
+  width: 90px;
+  transition: 0.3s;
+}
+
+header img:hover {
+  transform: scale(1.05);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  font-weight: bold;
+}
+
+nav a {
+  color: var(--branco);
+  text-decoration: none;
+  margin-left: 25px;
+  font-weight: bold;
+  transition: 0.3s;
+  font-size: larger;
+}
+
+nav a:hover {
+  color: var(--azul-neon);
+  transform: scale(1.1);
+  filter: brightness(1.2);
+}
+
+.login {
+  margin-left: 450px;
+}
+
+.menu-usuario {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-left: 450px;
+}
+.menu-usuario .avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.menu-usuario .avatar:hover {
+  transform: scale(1.1);
+  filter: brightness(1.2);
+}
+
+main {
+  background: #f5f7fa;
+  color: #000000;
+  padding: 0 30px 30px;
+}
+
+.titulo {
+  font-size: 40px;
+  padding: 40px 0;
+  font-weight: bold;
+  text-align: center;
+  color: var(--azul-escuro);
+  margin-bottom: 20px;
+}
+
+.tabela-produtos {
+  display: flex;
+  align-items: stretch;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+section {
+  flex: 3;
+}
+
+aside {
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 15px;
+}
+
+thead tr {
+  background: var(--branco);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+thead tr th {
+  text-align: left;
+  text-transform: uppercase;
+  padding: 20px;
+}
+
+tbody tr {
+  background: var(--branco);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+tbody tr:last-child {
+  border: 0;
+}
+tbody tr td {
+  padding: 20px;
+  vertical-align: middle;
+}
+
+.prod {
+  display: flex;
+  align-items: center;
+}
+
+.prod img {
+  width: 100px;
+  height: 120px;
+  border-radius: 10px;
+}
+
+.prod .nome {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.prod .info {
+  margin-left: 15px;
+  min-width: 0;
+  flex: 1;
+}
+
+.prod .categoria {
+  color: #666;
+  font-size: 14px;
+}
+
+.quantidade {
+  background: #eaf2fb;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-around;
+  min-width: 60px;
+  border-radius: 20px;
+  height: 30px;
+}
+.quantidade button {
+  display: flex;
+  background: transparent;
+  border-radius: 17px;
+  border: 0;
+  padding: 0 15px;
+  font-size: 20px;
+  height: 100%;
+}
+.quantidade button:hover {
+  background: var(--azul);
+  color: white;
+}
+
+.quantidade span {
+  margin: 0 10px;
+}
+
+.remover-prod {
+  background: #eaf2fb;
+  border: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+.remover-prod:hover {
+  background: crimson;
+}
+
+aside .box {
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  background: var(--branco);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+aside .box .topo {
+  padding: 20px;
+  font-size: 20px;
+  font-weight: bold;
+  border-bottom: 1px solid #ddd;
+}
+
+aside .box .info {
+  padding: 20px;
+}
+aside {
+  width: 350px;
+}
+aside .box .info div {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+aside .box-footer {
+  background: #ccc;
+  padding: 20px;
+  font-size: 20px;
+  font-weight: bold;
+  border-bottom: 1px solid #ddd;
+}
+
+aside button {
+  display: block;
+  background: var(--azul);
+  border: 0;
+  width: 100%;
+  padding: 18px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+aside button:hover {
+  background: var(--azul-escuro);
+}
+
+.overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 999;
+  justify-content: center;
+  align-items: center;
+}
+
+.overlay.ativo {
+  display: flex;
+}
+
+.modal {
+  background: var(--branco);
+  border-radius: 12px;
+  padding: 2em;
+  width: 100%;
+  max-width: 460px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal h2 {
+  margin: 0 0 1.5em;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+#exibir-codigo {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  color: #fff;
+}
+.campo {
+  margin-bottom: 1em;
+}
+
+.campo label {
+  display: block;
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 4px;
+  font-weight: bold;
+}
+
+.campo input {
+  width: 100%;
+  padding: 12px 12px;
+  border: 1px solid #ddd;
+  border-radius: 50px;
+  font-size: 14px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.campo input:focus {
+  border-color: #1a1a2e;
+}
+
+.linha {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.linha3 {
+  grid-template-columns: 1fr 80px;
+}
+
+.modal-footer {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+}
+
+.btn-cancelar {
+  background: var(--azul-escuro);
+  border: 1px solid #ccc;
+  color: #ffffff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btn-cancelar:hover {
+  background: var(--azul);
+}
+
+.btn-confirmar {
+  background: var(--azul-escuro);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btn-confirmar:hover {
+  background-color: var(--azul);
+}
+
+#semcpedidos{
+    text-align:center; 
+    padding: 40px;
+}
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #777;
+  margin-top: 40px;
+}
+
+footer p {
+  opacity: 0.9;
+}
