@@ -3,15 +3,20 @@ session_start();
 include "cons.php";
 require_once "DLL.php";
 
-$sql_produtos = "SELECT * FROM produtos";
-$resultado_produtos = banco($server, $user, $password, $db, $sql_produtos);
+$sql_verifica = "SELECT * FROM produtos";
+$resultado = banco($server, $user, $password, $db, $sql_verifica);
 
 $produtos = [];
-while ($linha = $resultado_produtos->fetch_assoc()) {
+while ($linha = $resultado->fetch_assoc()) {
     $linha['id'] = (int)$linha['id'];
     $linha['preco'] = (float)$linha['preço'];
     $produtos[] = $linha;
 }
+
+$sql_verifica = "SELECT * FROM categoria";
+$resultado = banco($server, $user, $password, $db, $sql_verifica);
+
+
 ?>
 <!DOCTYPE html>
 <html lang="pt">
@@ -204,30 +209,20 @@ while ($linha = $resultado_produtos->fetch_assoc()) {
     <section id="produtos" class="produtos">
         <h2>Nossos Produtos</h2>
         <div class="grid-produtos">
-
-            <div class="card">
-                <a href="./Desktops.html">
-                    <img src="Imagens/Desktops.jpg" alt="Desktops">
-                    <h3>Desktops</h3>
-                </a>
-                <p>Potência e desempenho sob medida para o seu trabalho ou jogos.</p>
-            </div>
-
-            <div class="card">
-                <a href="./Monitores.html">
-                    <img src="Imagens/7.jpg" alt="Monitores">
-                    <h3>Monitores</h3>
-                </a>
-                <p>Imagens imersivas e fluidez total com alta taxa de atualização.</p>
-            </div>
-
-            <div class="card">
-                <a href="./Perifericos.html">
-                    <img src="Imagens/Perifericos.jpeg" alt="Periféricos">
-                    <h3>Periféricos</h3>
-                </a>
-                <p>Experiência completa com equipamentos modernos e econômicos.</p>
-            </div>
+            <?php
+             while ($linha = $resultado->fetch_assoc()) {
+                $linha['id'] = (int)$linha['id'];
+                echo "<div class='card'>";
+                    echo "<form>";
+                        echo "<a href='./" . $linha['nome'] . ".html'>";
+                        echo    "<img src='" . $linha['imagem'] . "' alt='" . $linha['nome'] . "'>";
+                        echo    "<h3>" . $linha['nome'] . "</h3>";
+                        echo    "</a>";
+                        echo    "<p>" . $linha['descricao'] . "</p>";
+                echo "</form>";
+                    echo "</div>";
+}
+             ?>
 
         </div>
     </section>
