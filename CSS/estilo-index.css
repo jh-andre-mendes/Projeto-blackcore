@@ -488,8 +488,16 @@ section.produtos h2::after {
 
 .card p {
     color: #555;
-    font-size: 0.95em;
+    font-size: 0.98em;
     padding: 0 20px 20px;
+}
+
+.card button {
+    border: none;
+    cursor: pointer;
+    background: none;
+    z-index: 0;
+    
 }
 
 

@@ -213,12 +213,14 @@ $resultado = banco($server, $user, $password, $db, $sql_verifica);
              while ($linha = $resultado->fetch_assoc()) {
                 $linha['id'] = (int)$linha['id'];
                 echo "<div class='card'>";
-                    echo "<form>";
-                        echo "<a href='./" . $linha['nome'] . ".html'>";
+                    echo "<form method='POST' action='id.php'>";
+                        echo "<button type='submit'  class=''>";
+                        echo "<input type='hidden' name='id' value='" . $linha['id'] . "'>";
                         echo    "<img src='" . $linha['imagem'] . "' alt='" . $linha['nome'] . "'>";
                         echo    "<h3>" . $linha['nome'] . "</h3>";
-                        echo    "</a>";
+                        echo "</button>";
                         echo    "<p>" . $linha['descricao'] . "</p>";
+                        echo "<input type='hidden' name='tipo' value='categoria'>";
                 echo "</form>";
                     echo "</div>";
 }
@@ -243,12 +245,12 @@ $resultado = banco($server, $user, $password, $db, $sql_verifica);
             <tr>
                 <td>Monitor AOC Curvo</td>
                 <td>27” / 240Hz / 1ms</td>
-                <td>2100</td>
+                <td>900</td>
             </tr>
             <tr>
                 <td>Kit Teclado + Mouse</td>
                 <td>Mecânico RGB + Mouse 7200 DPI</td>
-                <td>720</td>
+                <td>510</td>
             </tr>
         </table>
     </section>
