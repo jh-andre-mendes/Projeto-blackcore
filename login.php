@@ -21,14 +21,10 @@ if (isset($entrar)) {
     $resultado = banco($server, $user, $password, $db, $sql_verifica);
     $linha = $resultado->fetch_assoc();
 
+
     $senha_salva = $linha['senha'];
     $nome_salvo = $linha['nome'];
    
-
-
-   
-
-
 
     if (  $senha == $senha_salva ) {
         $_SESSION['usuario_email'] = $email;

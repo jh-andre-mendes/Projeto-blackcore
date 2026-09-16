@@ -177,10 +177,13 @@ $resultado = banco($server, $user, $password, $db, $sql_verifica);
 
                 <div class="slides" id="slid2">
                     <div class="hero-container2">
-                        <a href="compra pc gamer.php">
-                        <button class="btn-slid">
+                        <a href="produto.php">
+                        <form method="post" action="id.php">
+                            <input type="hidden"  name="id" value="1">
+                            <button class="btn-slid">
                             Comprar agora
-                        </button>
+                            </button>
+                        </form>
                         </a>
                     </div>
                 </div>

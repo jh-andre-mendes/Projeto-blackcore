@@ -1,7 +1,5 @@
 <?php
 
-use function PHPSTORM_META\sql_injection_subst;
-
 session_start();
 include "cons.php";
 require_once "DLL.php";
@@ -12,49 +10,64 @@ if (!isset($_SESSION['usuario_email'])) {
     exit;
 }
     $email_atual = $_SESSION['usuario_email'];
+    $sql_verifica = "SELECT senha FROM usuarios WHERE  email = '$email_atual'";
+    $resultado = banco($server, $user, $password, $db, $sql_verifica);
+    $linha = $resultado->fetch_assoc();
+    $senha_atual = $linha['senha'];
+
+
+
 
 
 if (isset($salvar)) {
 
-    if (!empty(trim($senha))) {
+    $x=0;
+
+    if (!empty(trim($senha)) and $senha_atual != $senha) {
         $consulta = "UPDATE usuarios SET senha = '$senha' WHERE email = '$email_atual'";
         banco($server, $user, $password, $db, $consulta);
+        $x =1;
     }
-    if (!empty(trim($email))) {
+    if (!empty(trim($email)) and $email != $email_atual) {
         $consulta = "UPDATE usuarios SET email = '$email' WHERE email = '$email_atual'";
         banco($server, $user, $password, $db, $consulta);
         $_SESSION['usuario_email'] = $email;
         $email_atual = $email;
+        $x =1;
+
     }
     if (!empty(trim(mb_strtoupper($estado)))) {
         $consulta = "UPDATE usuarios SET estado = '$estado' WHERE email = '$email_atual'";
         banco($server, $user, $password, $db, $consulta);
+        $x =1;
     }
     if (!empty(trim($cidade))) {
         $consulta = "UPDATE usuarios SET cidade = '$cidade' WHERE email = '$email_atual'";
         banco($server, $user, $password, $db, $consulta);
+        $x =1;
     }
     if (!empty(trim($bairro))) {
         $consulta = "UPDATE usuarios SET bairro = '$bairro' WHERE email = '$email_atual'";
         banco($server, $user, $password, $db, $consulta);
+        $x =1;
     }
     if (!empty(trim($rua))) {
         $consulta = "UPDATE usuarios SET rua = '$rua' WHERE email = '$email_atual'";
         banco($server, $user, $password, $db, $consulta);
+        $x =1;
     }
     if (!empty(trim($numero))) {
         $consulta = "UPDATE usuarios SET numero = '$numero' WHERE email = '$email_atual'";
         banco($server, $user, $password, $db, $consulta);
+        $x =1;
     }
     if (!empty(trim($cep))) {
         $consulta = "UPDATE usuarios SET cep = '$cep' WHERE email = '$email_atual'";
         banco($server, $user, $password, $db, $consulta);
+        $x =1;
     }
     
-    $sql_verifica = "SELECT * FROM usuarios WHERE email = '$email_atual'";
-    $resultado = banco($server, $user, $password, $db, $sql_verifica);
-    $linha = $resultado->fetch_assoc();
-    if($linha['email'] != $email_atual or $linha['senha'] != $senha or $linha['estado'] != $estado or $linha['cidade'] != $cidade or $linha['bairro'] != $bairro or $linha['rua'] != $rua or $linha['numero'] != $numero or $linha['cep'] != $cep){
+    if($x ==1){
          $msg = "Dados atualizados com sucesso!";
     }
     
@@ -67,6 +80,7 @@ if (isset($salvar)) {
     <meta charset="UTF-8">
     <link rel="stylesheet" href="css/perfil.css">
     <title>Editar Perfil | Blackcore</title>
+    <script src="Js/casdastro.js" defer></script>
 </head>
 
 <body>
