@@ -1,0 +1,79 @@
+<?php
+session_start();
+
+if (!isset($_SESSION['usuario_email'])) {
+    header("Location: index.php");
+    exit;
+}
+?>
+
+
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área do Cliente | Blackcore</title>
+
+    <link rel="stylesheet" href="CSS/Clientes.css">
+    <link rel="icon" type="image/png" href="Imagens/logo.png" />
+
+</head>
+
+<body>
+
+    <header class="topo">
+        <a href="index.php" class="logo-link">
+            <img src="Imagens/logo.png" alt="Logo Blackcore">
+        </a>
+        <h1>Blackcore | Área do Cliente</h1>
+
+        <a href="logout.php" class="btn-sair">Logout</a>
+    </header>
+
+    <main class="container">
+
+        <section class="boas-vindas">
+            <h2>Bem-vindo(a), <?php if (isset($_SESSION['usuario_nome'])) {
+                echo $_SESSION['usuario_nome'];
+            } else {
+                 echo 'Cliente';
+            }?></h2>>
+
+            <p>Gerencie suas informações, pedidos e produtos da Blackcore.</p>
+        </section>
+
+        <section class="grid">
+
+
+            <div class="card">
+                <h3>Ver produtos</h3>
+                <p>Nossos produtos</p>
+                <a href="index.php#produtos">Ver Pedidos</a>
+            </div>
+
+            <div class="card">
+                <h3>Carrinho</h3>
+                <p>Veja e edite seu carrinho.</p>
+                <a href="carrinho.php">Ver Carrinho</a>
+            </div>
+
+            <div class="card">
+                <h3>Perfil</h3>
+                <p>Veja e edite suas informações.</p>
+                <a href="Perfil.php">Ver Perfil</a>
+            </div>
+
+
+        </section>
+
+    </main>
+
+    <footer class="rodape">
+        © 2026 Blackcore - Tecnologia e Inovação
+    </footer>
+
+</body>
+
+</html>

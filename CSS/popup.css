@@ -1,0 +1,46 @@
+.popup-sucesso {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    font-family: Arial, sans-serif;
+    max-width: 300px;
+    z-index: 9999;
+    animation: slideIn 0.5s ease-out;
+    opacity: 1;
+    transition: opacity 0.5s ease;
+}
+
+.popup-sucesso .icone {
+    font-size: 20px;
+    margin-right: 10px;
+}
+
+.popup-sucesso .texto-mensagem {
+    flex: 1;
+    font-size: 14px;
+}
+
+.popup-sucesso .fechar {
+    cursor: pointer;
+    font-size: 18px;
+    margin-left: 10px;
+    font-weight: bold;
+    color: #155724;
+}
+
+.popup-sucesso .fechar:hover {
+    color: #0b2e13;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}

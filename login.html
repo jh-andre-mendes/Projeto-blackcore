@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tela de Login - Blackcore</title>
+    <link rel="stylesheet" href="CSS/login.css" />
+    <link rel="icon" type="image/png" href="Imagens/logo.png" />
+  </head>
+  <body>
+    <div class="login">
+      <form action="login.php" method="POST">
+        <div class="card_form">
+          <h2>Entre na sua Conta</h2>
+
+          <div class="form">
+            <label>E-mail</label><br />
+            <input
+              type="email"
+              name="email"
+              placeholder="email"
+              required
+            /><br /><br />
+
+            <label>Senha</label><br />
+            <input
+              type="password"
+              name="senha"
+              placeholder="senha"
+              required
+            /><br />
+          </div>
+
+          <br />
+
+          <input type="checkbox" name="lembrar" />
+          <label>Lembrar-me</label><br />
+
+          <br />
+
+          <div class="butao">
+            <input type="submit" name="entrar" value="Entrar" class="botao" />
+          </div>
+
+          <div class="criaconta">
+            <p>Não tem uma conta?</p>
+            <a href="cadastrar.html">Criar</a>
+          </div>
+        </div>
+      </form>
+    </div>
+    <footer class="footer">
+      <p>
+        © 2026 Blackcore - Tecnologia e Inovação. Todos os direitos reservados.
+      </p>
+    </footer>
+  </body>
+</html>

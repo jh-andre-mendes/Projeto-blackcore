@@ -1,0 +1,52 @@
+.cookie-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #1E3A5F;
+    color: #fff;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 9999;
+}
+
+.cookie-banner p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.cookie-banner a {
+    color: #cfe2ff;
+    text-decoration: underline;
+}
+
+.cookie-botoes {
+    display: flex;
+    gap: 10px;
+}
+
+.cookie-botoes button {
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    background: #3A6EA5;
+    color: #fff;
+}
+
+.cookie-botoes .recusar {
+    background: #aaa;
+    color: #000;
+}
+
+/* Responsivo */
+@media (max-width: 600px) {
+    .cookie-banner {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}
