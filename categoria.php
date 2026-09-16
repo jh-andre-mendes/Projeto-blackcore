@@ -2,10 +2,23 @@
 session_start();
 include "cons.php";
 require_once "DLL.php";
+
+if (!isset($_SESSION['id'])){
+    header("Location: index.php");
+}
 $id = $_SESSION['id'];
+if ($id == 0) {
+    header("Location: index.php");
+    exit;
+}
+
+
 $sql_verifica = "SELECT * FROM categoria where id = '$id'";
 $resultado = banco($server, $user, $password, $db, $sql_verifica);
 $linha = $resultado->fetch_assoc();
+if ($resultado->num_rows <= 0){
+    header("Location:index.php");
+}
 $nomecategoria = $linha['nome'];
 
 $sql_verifica = "SELECT * FROM produtos where categoria_id = '$id'";

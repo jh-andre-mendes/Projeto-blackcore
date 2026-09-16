@@ -484,6 +484,7 @@ section.produtos h2::after {
 .card h3 {
     color: var(--azul);
     margin: 15px 0 10px;
+    font-size: 20px;
 }
 
 .card p {

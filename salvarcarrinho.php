@@ -31,11 +31,6 @@ if (isset($confirma_compra)) {
     }
    
 
-    if (empty($ids)) {
-        header("Location: carrinho.php");
-        exit;
-    }
-
     $ids_str = implode(',', $ids);
     $sql_verifica = "SELECT id, nome, preço FROM produtos WHERE id IN ($ids_str)";
     $resultado = banco($server, $user, $password, $db, $sql_verifica);

@@ -23,8 +23,15 @@ if (!isset($_SESSION['usuario_email'])) {
 
   $sql_verifica = "SELECT * FROM produtos";
   $resultado = banco($server, $user, $password, $db, $sql_verifica);
+
   $produtos = [];
   while ($linha = $resultado->fetch_assoc()) {
+    $categoria_id = $linha['categoria_id'];
+    $sql_verifica = "SELECT nome FROM categoria WHERE id = '$categoria_id'";
+    $resultadocategoria = banco($server, $user, $password, $db, $sql_verifica);
+    $linhacate =$resultadocategoria -> fetch_assoc();
+
+    $linha['categoria'] = $linhacate['nome'];
     $linha['id'] = (int)$linha['id'];
     $linha['preco'] = (float)$linha['preço'];
     $produtos[] = $linha;

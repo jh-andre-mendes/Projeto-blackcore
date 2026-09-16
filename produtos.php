@@ -2,6 +2,11 @@
 include "cons.php";
 require_once "DLL.php";
 session_start();
+
+if (!isset($_SESSION['id'])){
+    header("Location: index.php");
+}
+
 $id = $_SESSION['id'];
 
 if ($id == 0) {
@@ -13,10 +18,6 @@ $sql_produto = "SELECT * FROM produtos WHERE id = $id";
 $resultado   = banco($server, $user, $password, $db, $sql_produto);
 $linha     = $resultado->fetch_assoc();
 
-if (!$linha) {
-    header("Location: Desktops.html");
-    exit;
-}
 
 $linha['id']    = (int) $linha['id'];
 $linha['preco'] = (float) $linha['preço'];
