@@ -3,10 +3,10 @@ session_start();
 include "cons.php";
 require_once "DLL.php";
 
-if (!isset($_SESSION['id'])){
+if (!isset($_SESSION['id_categoria'])) {
     header("Location: index.php");
 }
-$id = $_SESSION['id'];
+$id = $_SESSION['id_categoria'];
 if ($id == 0) {
     header("Location: index.php");
     exit;

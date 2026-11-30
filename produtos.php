@@ -14,8 +14,8 @@ if ($id == 0) {
     exit;
 }
 
-$sql_produto = "SELECT * FROM produtos WHERE id = $id";
-$resultado   = banco($server, $user, $password, $db, $sql_produto);
+$sql_verefica = "SELECT * FROM produtos WHERE id = $id";
+$resultado   = banco($server, $user, $password, $db, $sql_verefica);
 $linha     = $resultado->fetch_assoc();
 
 
@@ -87,13 +87,7 @@ if (!empty($linha['especificacoes'])) {
         </div>
       </div>
     </section>
-    <?php if ($id == 1 || $id == 6 || $id == 9): ?>
-      <a href="Desktops.html" class="btn-compra">← Voltar para Desktops</a>
-    <?php elseif ($id == 2 || $id == 7 || $id == 8): ?>
-      <a href="Monitores.html" class="btn-compra">← Voltar para Monitores</a>
-    <?php elseif ($id == 3 || $id == 4 || $id == 5): ?>
-      <a href="Perifericos.html" class="btn-compra">← Voltar para Periféricos</a>
-    <?php endif; ?>
+      <a href="categoria.php" class="btn-compra">← Voltar para Desktops</a>
   </main>
 
   <footer>© 2026 Blackcore - Todos os direitos reservados.</footer>

@@ -1,6 +1,7 @@
 <?php
 include "cons.php";
 require_once "DLL.php";
+require_once "projeto-email/enviar.php";
 session_start();
 extract($_POST);
 
@@ -39,15 +40,31 @@ if (isset($Cadastrar)) {
         exit();
     }
 
-    $consulta = "UPDATE usuarios SET email = '$email' , senha = '$senha' WHERE cpf = '$cpf'";
+    $token = "token";
+
+    $consulta = "UPDATE usuarios SET email = '$email', senha = '$senha', verificado = 0, token_verificacao = '$token', token_expira = DATE_ADD(NOW(), INTERVAL 10 MINUTE) WHERE cpf = '$cpf'";
     banco($server, $user, $password, $db, $consulta);
 
-    
+    $sql_verefica = "SELECT nome FROM usuarios WHERE cpf = '$cpf'";
+    $resultado = banco($server, $user, $password, $db, $sql_verefica);
+    $nome = $resultado->fetch_assoc()['nome'];
 
-    unset($_SESSION['cadastro']);
-
-    header("Location: login.html");
+    $link = "http://localhost/atividades/atividade-de-web-André-e-Analuiza/verifica.php?token=$token";
+    if (enviarEmailConfirmacao($email, $nome, $link)) {
+        unset($_SESSION['cadastro']);
+        echo "<script>
+                alert('Enviamos um e-mail de confirmação. Clique no botão dele para ativar sua conta.');
+                window.location.href = 'login.html';
+              </script>";
+    } else {
+        echo "<script>
+                alert('Não foi possível enviar o e-mail. Tente novamente.');
+                window.history.back();
+              </script>";
+    }
     exit();
+
 } else {
     echo "Preencha todos os campos corretamente!";
 }
+?>

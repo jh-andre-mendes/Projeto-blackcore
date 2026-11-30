@@ -1,10 +1,18 @@
 <?php
+include "cons.php";
+require_once "DLL.php";
 session_start();
 
 if (!isset($_SESSION['usuario_email'])) {
     header("Location: index.php");
     exit;
 }
+    $email = $_SESSION['usuario_email'];
+    $sql_verifica =("SELECT id FROM usuarios WHERE email = '$email'");
+    $resultado = banco($server, $user, $password, $db, $sql_verifica);
+    $linha = $resultado->fetch_assoc();
+    $id_cliente = (int) $linha['id'];
+    
 ?>
 
 
@@ -65,6 +73,14 @@ if (!isset($_SESSION['usuario_email'])) {
                 <a href="Perfil.php">Ver Perfil</a>
             </div>
 
+            <?php if  ($id_cliente == 1){
+                echo '<div class="card">';
+                    echo '<h3>Administração</h3>';
+                    echo '<p>Adicionar produtos e gerenciar o sistema.</p>';
+                    echo '<a href="admin.php">Acessar Admin</a>';
+                echo '</div>';
+            } 
+            ?>
 
         </section>
 

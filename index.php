@@ -218,14 +218,13 @@ $resultado = banco($server, $user, $password, $db, $sql_verifica);
                 echo "<div class='card'>";
                     echo "<form method='POST' action='id.php'>";
                         echo "<button type='submit'  class=''>";
-                        echo "<input type='hidden' name='id' value='" . $linha['id'] . "'>";
+                        echo "<input type='hidden' name='id_categoria' value='" . $linha['id'] . "'>";
                         echo    "<img src='" . $linha['imagem'] . "' alt='" . $linha['nome'] . "'>";
                         echo    "<h3>" . $linha['nome'] . "</h3>";
                         echo "</button>";
                         echo    "<p>" . $linha['descricao'] . "</p>";
-                        echo "<input type='hidden' name='tipo' value='categoria'>";
-                echo "</form>";
-                    echo "</div>";
+                    echo "</form>";
+                echo "</div>";
 }
              ?>
 

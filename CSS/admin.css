@@ -1,0 +1,251 @@
+:root {
+  --azul: #3a6ea5;
+  --azul-escuro: #1e3a5f;
+  --azul-claro: #eaf2fb;
+  --branco: #ffffff;
+  --cinza: #959ca7;
+  --sombra: rgba(0, 0, 0, 0.15);
+  --azul-neon: #4a8fff;
+}
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+  background: var(--branco);
+  color: #333;
+  scroll-behavior: smooth;
+  margin: 0;
+}
+
+button {
+  cursor: pointer;
+}
+
+header {
+  background-image: url("../Imagens/banner principal.png");
+  color: var(--branco);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 60px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 8px var(--sombra);
+}
+
+header img {
+  width: 90px;
+  transition: 0.3s;
+}
+
+header img:hover {
+  transform: scale(1.05);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  font-weight: bold;
+}
+
+nav a {
+  color: var(--branco);
+  text-decoration: none;
+  margin-left: 25px;
+  font-weight: bold;
+  transition: 0.3s;
+  font-size: larger;
+}
+
+nav a:hover {
+  color: var(--azul-neon);
+  transform: scale(1.1);
+  filter: brightness(1.2);
+}
+
+.login {
+  margin-left: 450px;
+}
+
+.menu-usuario {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-left: 450px;
+}
+.menu-usuario .avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.menu-usuario .avatar:hover {
+  transform: scale(1.1);
+  filter: brightness(1.2);
+}
+
+main {
+  background: #f5f7fa;
+  color: #000000;
+  padding: 0 100px 30px;
+  align-content: center;
+  width: 100%;
+}
+
+.titulo {
+  font-size: 40px;
+  padding: 20px 0;
+  font-weight: bold;
+  text-align: left;
+  color: var(--azul-escuro);
+  margin-bottom: 20px;
+}
+
+
+.card {
+  background: var(--branco);
+  width: 70%;
+  border: 1px solid  #d9dde0;
+  border-radius: 14px;
+  padding: 24px;
+}
+
+label { display: block; margin: 16px 0 6px; font-weight: 600; font-size: 20px; }
+input[type=text], textarea, select {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 18px;
+  border: 1px solid #b8c1c9;
+  border-radius: 10px;
+  background: #fff;
+}
+.campo-preco { 
+  display: flex; 
+  align-items: center; 
+  border: 1px solid #b8c1c9; 
+  border-radius: 10px; 
+  background: #fff;
+  padding-left: 14px; 
+  max-width: 520px; 
+}
+.campo-preco span { 
+  color: #555;
+  font-size: 18px;
+}
+.campo-preco input { 
+  border: none; 
+  outline: none; 
+  width: 100%; 
+  font-size: 18px; 
+  padding: 12px 14px; 
+  background: transparent;
+}
+.campo-preco input:focus { 
+  outline: none;          
+}
+.campo-preco:focus-within { 
+  outline: 3px solid rgba(59, 106, 163, .25); 
+  border-color: var(--azul); 
+}
+
+input::placeholder,
+textarea::placeholder {
+  font-size: 18px;
+  color: #888888;
+}
+textarea { 
+  resize: vertical; 
+}
+select { 
+  width: auto; 
+  min-width: 260px; 
+}
+input:focus, textarea:focus, select:focus, .baixar:focus-within {
+  outline: 3px solid rgba(59, 106, 163, .25);
+  border-color: var(--azul);
+}
+.baixar {
+  margin: 0 0 8px;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 40px 20px;
+  text-align: center;
+  border: 2px dashed #c3d0e0;
+  border-radius: 12px;
+  background: #f7faff;
+  cursor: pointer;
+  font-weight: 400;
+}
+.baixar strong { 
+  font-size: 15px; 
+}
+.baixar u { 
+  color: var(--azul); 
+  font-weight: 600; 
+}
+.baixar.arrastando { 
+  border-color: var(--azul); 
+  background: #eaf1fb; 
+}
+.baixar .arquivo { 
+  font-weight: 600; 
+  font-size: 14px; 
+}
+
+.btn-cancelar { 
+  background: #fff; 
+  border-color: #b8c1c9; 
+  color: var(--azul-escuro); 
+  padding: 12px 22px; 
+  border-radius: 10px; 
+  font: inherit; 
+  font-weight: 700;
+  text-decoration: none; 
+  cursor: pointer; 
+  border: 1px solid transparent;
+}
+.btn-salvar { 
+  background: var(--azul); 
+  color: #fff; 
+  padding: 12px 22px; 
+  border-radius: 10px; 
+  font: inherit; 
+  font-weight: 700;
+  text-decoration: none; 
+  cursor: pointer; 
+  border: 1px solid transparent;
+}
+.btn-salvar:hover { 
+  background: #315a8c; 
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #777;
+  margin-top: 40px;
+}
+
+footer p {
+  opacity: 0.9;
+}
+.baixar.com-arquivo strong,
+.baixar.com-arquivo small,
+.baixar.com-arquivo span:not(.arquivo) {
+  display: none;
+}
+.baixar #previa {
+  width: 100%;
+  max-width: 260px;
+  height: 180px;
+  margin-top: 10px;
+  border-radius: 10px;
+  object-fit: cover;
+}
