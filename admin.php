@@ -99,8 +99,7 @@ $resultado = banco($server, $user, $password, $db, $sql_verifica);
             <span>ou <u>escolha um arquivo</u></span>
             <span class="arquivo" id="nome-arquivo"></span>
             <img id="previa" alt="Pré-visualização da imagem" hidden>
-            <small>PNG, JPG ou WEBP · até 10 MB</small>
-            <span class="arquivo" id="nome-arquivo"></span>
+            <small>PNG ou JPG  · até 2 MB</small>
             </label>
             <input type="file" id="imagem" name="imagem" accept=".jpg, .jpeg, .png" hidden ><br/>
 

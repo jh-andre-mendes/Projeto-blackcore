@@ -3,7 +3,6 @@ extract($_POST);
 include "cons.php";
 require_once "DLL.php";
 session_start();
-header('Content-Type: text/html; charset=UTF-8');
 
 if (!isset($_SESSION['usuario_email'])) {
     header("Location: login.html");
