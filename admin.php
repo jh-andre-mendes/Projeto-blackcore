@@ -6,29 +6,51 @@ $sql_verefica = "SELECT * FROM usuarios WHERE email = '{$_SESSION['usuario_email
 $resultado = banco($server, $user, $password, $db, $sql_verefica);
 $linha = $resultado->fetch_assoc();
 $id = $linha['id'];
-if($id != 1) {
-    header("Location: index.php");
-    exit;
+if ($id != 1) {
+  header("Location: index.php");
+  exit;
 }
 
-$sql_verifica = "SELECT nome, id FROM categoria";
+$sql_verifica = "SELECT * FROM categoria";
 $resultado = banco($server, $user, $password, $db, $sql_verifica);
 
 $categorias = [];
 while ($linha = $resultado->fetch_assoc()) {
-    $categorias[] = $linha;
+  $categorias[] = $linha;
 }
 
 $sql_verefica = "SELECT * FROM produtos";
 $resultado = banco($server, $user, $password, $db, $sql_verefica);
 $produtos = [];
 while ($linha = $resultado->fetch_assoc()) {
-    $produtos[] = $linha;
+  $produtos[] = $linha;
+}
+// ALTERADO: adicionado u.email AS email_cliente
+$sql_verefica = "SELECT p.id, p.usuario_id, u.nome AS cliente, u.email AS email_cliente, p.data_pedido, p.forma_pagamento, p.estado, p.cidade, p.bairro, p.rua, p.numero, p.cep, p.complemento FROM pedidos p LEFT JOIN usuarios u ON u.id = p.usuario_id ORDER BY p.id DESC";
+$resultado = banco($server, $user, $password, $db, $sql_verefica);
+$pedidos = [];
+while ($linha = $resultado->fetch_assoc()) {
+  $pedidos[] = $linha;
 }
 
+$sql_verefica = "SELECT i.pedido_id, i.produto_id, pr.nome AS produto, i.quantidade,i.`preço_uni` AS preco_uni FROM pedido_itens i LEFT JOIN produtos pr ON pr.id = i.produto_id";
+$resultado = banco($server, $user, $password, $db, $sql_verefica);
+$itensPedido = [];
+while ($linha = $resultado->fetch_assoc()) {
+  $itensPedido[] = $linha;
+}
+
+// ALTERADO: adicionado email
+$sql_verefica = "SELECT id, nome, email FROM usuarios ORDER BY nome";
+$resultado = banco($server, $user, $password, $db, $sql_verefica);
+$usuarios = [];
+while ($linha = $resultado->fetch_assoc()) {
+  $usuarios[] = $linha;
+}
 ?>
 <!doctype html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -83,8 +105,11 @@ while ($linha = $resultado->fetch_assoc()) {
   </footer>
 
   <script>
-    const categorias = <?= json_encode($categorias) ?>;
-    const produtos = <?= json_encode($produtos) ?>;
+    const categorias = <?php echo json_encode($categorias); ?>;
+    const produtos = <?php echo json_encode($produtos); ?>;
+    const pedidos = <?php echo json_encode($pedidos); ?>;
+    const itensPedido = <?php echo json_encode($itensPedido); ?>;
+    const usuarios = <?php echo json_encode($usuarios); ?>;
   </script>
   <script src="Js/admin.js"></script>
 </body>

@@ -386,3 +386,52 @@ footer p {
 .ficha-imagem p[hidden] {
   display: none;
 }
+
+.tabela-pedidos {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 16px;
+}
+
+.tabela-pedidos th,
+.tabela-pedidos td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #d9dde6;
+}
+
+.tabela-pedidos th {
+  background: #1f3a5f;
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tabela-pedidos tbody tr:hover {
+  background: #f1f5fb;
+}
+
+.tabela-pedidos td button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #3b6ea5;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tabela-pedidos td button:hover {
+  background: #1f3a5f;
+}
+
+
+#filtrocliente {
+  margin-bottom: 8px;
+}
+
+#sempedidos {
+  margin: 12px 0;
+  color: #666;
+}

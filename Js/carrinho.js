@@ -174,13 +174,6 @@ function removerItem(id) {
     salvarCarrinho(lerCarrinho().filter(i => i.id !== id))
     renderizarCarrinho()
 }
-
-function escapeHtml(str) {
-    const d = document.createElement("div")
-    d.appendChild(document.createTextNode(String(str)))
-    return d.innerHTML
-}
-
 function gerarCodigo() {
     const data = new Date()
     const dataFormatada = data.getFullYear().toString() +

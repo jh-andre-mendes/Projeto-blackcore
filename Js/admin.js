@@ -54,7 +54,7 @@ function Adicionar() {
 
             <div class="barra-acoes">
                 <a href="index.php#produtos" class="btn-cancelar">Cancelar</a>
-                <button type="submit" class="btn-salvar">Salvar produto</button>
+                <button type="submit" class="btn-salvar" name="Adicionarproduto">Salvar produto</button>
             </div>
 
         </form>
@@ -93,7 +93,7 @@ function Alterar() {
             ${opcoesProdutos}
         </select>
 
-        <form id="form-alterar" action="alterar-produto.php" method="POST" enctype="multipart/form-data" hidden>
+        <form id="form-alterar" action="adicionar-produto.php" method="POST" enctype="multipart/form-data" hidden>
 
             <input type="hidden" id="id" name="id">
 
@@ -142,7 +142,7 @@ function Alterar() {
 
             <div class="barra-acoes">
                 <a href="index.php#produtos" class="btn-cancelar">Cancelar</a>
-                <button type="submit" class="btn-salvar">Alterar produto</button>
+                <button type="submit" class="btn-salvar" name="Alterarproduto">Alterar produto</button>
             </div>
 
         </form>
@@ -265,7 +265,7 @@ function Excluir() {
 
             <div class="barra-acoes">
                 <a href="index.php#produtos" class="btn-cancelar">Cancelar</a>
-                <button type="submit" class="btn-salvar">Excluir produto</button>
+                <button type="submit" class="btn-salvar" name="Excluirproduto">Excluir produto</button>
             </div>
 
         </form>
@@ -381,12 +381,505 @@ function iniciarExcluir() {
   });
 }
 
-function htmlVazio(titulo) {
+function AdicionarCategoria() {
   return `
     <div class="card">
-        <h2>${titulo}</h2>
-        <p>Em construção.</p>
+        <form id="form-categoria" action="adicionar-categoria.php" method="POST" enctype="multipart/form-data">
+
+            <label>Nome da Categoria:</label>
+            <input type="text" id="nome" name="nome" maxlength="60" placeholder="Ex.: Periféricos">
+
+            <label>Descrição</label>
+            <textarea id="descricao" name="descricao" rows="4" maxlength="300" placeholder="Uma frase que aparece no card da categoria..."></textarea>
+
+            <label>Imagem da Categoria:</label>
+            <label class="baixar" id="baixar" for="imagem">
+                <strong>Arraste uma imagem até aqui</strong>
+                <span>ou <u>escolha um arquivo</u></span>
+                <span class="arquivo" id="nome-arquivo"></span>
+                <img id="previa" alt="Pré-visualização da imagem" hidden>
+                <small>PNG ou JPG · até 2 MB</small>
+            </label>
+
+            <input type="file" id="imagem" name="imagem" accept=".jpg, .jpeg, .png" hidden><br>
+
+            <div class="barra-acoes">
+                <a href="index.php#produtos" class="btn-cancelar">Cancelar</a>
+                <button type="submit" class="btn-salvar" name="Adicionarcategoria">Salvar categoria</button>
+            </div>
+
+        </form>
     </div>`;
+}
+
+function AlterarCategoria() {
+  let lista = [];
+
+  if (typeof categorias != "undefined") {
+    lista = categorias;
+  }
+
+  let opcoes = "";
+
+  for (let i = 0; i < lista.length; i++) {
+    opcoes += `<option value="${lista[i].id}">${lista[i].nome}</option>`;
+  }
+
+  return `
+    <div class="card">
+
+        <label>Escolha a categoria:</label>
+        <select id="categoria-escolhida">
+            <option value="">Selecione uma categoria</option>
+            ${opcoes}
+        </select>
+
+        <form id="form-alterar-categoria" action="alterar-categoria.php" method="POST" enctype="multipart/form-data" hidden>
+
+            <input type="hidden" id="id" name="id">
+
+            <label>Nome da Categoria:</label>
+            <input type="text" id="nome" name="nome" maxlength="60" required>
+
+            <label>Descrição</label>
+            <textarea id="descricao" name="descricao" rows="4" maxlength="300" required></textarea>
+
+            <label>Imagem da Categoria:</label>
+            <div class="imagemalt">
+
+                <div class="imagematual">
+                    <span class="spanimg">Atual</span>
+                    <img id="atimagem" alt="Imagem atual" hidden>
+                </div>
+
+                <label class="baixar" id="baixar" for="imagem">
+                    <strong>Arraste uma nova imagem até aqui</strong>
+                    <span>ou <u>escolha um arquivo</u> (opcional)</span>
+                    <span class="arquivo" id="nome-arquivo"></span>
+                    <img id="previa" alt="Pré-visualização da nova imagem" hidden>
+                    <small>PNG ou JPG · até 2 MB</small>
+                </label>
+
+                <input type="file" id="imagem" name="imagem" accept=".jpg, .jpeg, .png" hidden>
+            </div>
+
+            <div class="barra-acoes">
+                <a href="index.php#produtos" class="btn-cancelar">Cancelar</a>
+                <button type="submit" class="btn-salvar" name="Alterarcategoria">Alterar categoria</button>
+            </div>
+
+        </form>
+    </div>`;
+}
+
+function iniciarAlterarCategoria() {
+  const seletor = document.getElementById("categoria-escolhida");
+  const form = document.getElementById("form-alterar-categoria");
+  const inputImg = document.getElementById("imagem");
+  const imgAtual = document.getElementById("atimagem");
+
+  if (!seletor || !form) {
+    return;
+  }
+
+  seletor.value = "";
+
+  seletor.addEventListener("change", function () {
+    let categoria = null;
+
+    for (let i = 0; i < categorias.length; i++) {
+      if (String(categorias[i].id) == seletor.value) {
+        categoria = categorias[i];
+        break;
+      }
+    }
+
+    if (!categoria) {
+      form.hidden = true;
+      return;
+    }
+
+    document.getElementById("id").value = categoria.id;
+    document.getElementById("nome").value = categoria.nome;
+    document.getElementById("descricao").value = categoria.descricao;
+
+    if (categoria.imagem) {
+      imgAtual.src = categoria.imagem;
+      imgAtual.hidden = false;
+    } else {
+      imgAtual.hidden = true;
+    }
+
+    inputImg.value = "";
+    inputImg.dispatchEvent(new Event("change"));
+
+    form.hidden = false;
+  });
+}
+
+function ExcluirCategoria() {
+  let lista = [];
+
+  if (typeof categorias != "undefined") {
+    lista = categorias;
+  }
+
+  let opcoes = "";
+
+  for (let i = 0; i < lista.length; i++) {
+    opcoes += `<option value="${lista[i].id}">${lista[i].nome}</option>`;
+  }
+
+  return `
+    <div class="card">
+        <form id="form-excluir-categoria" action="excluir-categoria.php" method="POST">
+
+            <label>Escolha a categoria para excluir:</label>
+            <select id="excluir-categoria" name="id" required>
+                <option value="">Selecione uma categoria</option>
+                ${opcoes}
+            </select>
+
+            <div class="ficha" id="ficha" hidden>
+
+                <span class="titulo">ID</span>
+                <p id="id"></p>
+
+                <span class="titulo">Nome da Categoria</span>
+                <p id="nome"></p>
+
+                <span class="titulo">Descrição</span>
+                <p id="descricao" class="texto-longo"></p>
+
+                <span class="titulo">Produtos nesta categoria</span>
+                <p id="qtd-produtos"></p>
+
+                <span class="titulo">Imagem da Categoria</span>
+                <div class="ficha-imagem">
+                    <img id="img" alt="Imagem da categoria" hidden>
+                    <p id="semimg" hidden>Sem imagem</p>
+                </div>
+
+            </div>
+
+            <div class="barra-acoes">
+                <a href="index.php#produtos" class="btn-cancelar">Cancelar</a>
+                <button type="submit" class="btn-salvar" name="Excluircategoria">Excluir categoria</button>
+            </div>
+
+        </form>
+    </div>`;
+}
+
+function iniciarExcluirCategoria() {
+  const form = document.getElementById("form-excluir-categoria");
+  const seletor = document.getElementById("excluir-categoria");
+  const ficha = document.getElementById("ficha");
+  const img = document.getElementById("img");
+  const semImg = document.getElementById("semimg");
+
+  if (!form || !seletor) {
+    return;
+  }
+
+  seletor.addEventListener("change", function () {
+    let categoria = null;
+
+    for (let i = 0; i < categorias.length; i++) {
+      if (String(categorias[i].id) == seletor.value) {
+        categoria = categorias[i];
+        break;
+      }
+    }
+
+    if (!categoria) {
+      ficha.hidden = true;
+      return;
+    }
+
+    let quantidade = 0;
+
+    if (typeof produtos != "undefined") {
+      for (let i = 0; i < produtos.length; i++) {
+        if (String(produtos[i].categoria_id) == String(categoria.id)) {
+          quantidade++;
+        }
+      }
+    }
+
+    document.getElementById("id").textContent = categoria.id;
+    document.getElementById("nome").textContent = categoria.nome;
+    document.getElementById("descricao").textContent = categoria.descricao;
+    document.getElementById("qtd-produtos").textContent = quantidade;
+
+    if (categoria.imagem) {
+      img.src = categoria.imagem;
+      img.hidden = false;
+      semImg.hidden = true;
+    } else {
+      img.hidden = true;
+      semImg.hidden = false;
+    }
+
+    ficha.hidden = false;
+  });
+
+  form.addEventListener("submit", function (event) {
+    const nome = seletor.options[seletor.selectedIndex].text;
+
+    if (
+      !confirm(
+        `Tem certeza que deseja excluir a categoria "${nome}"? Essa ação não pode ser desfeita.`,
+      )
+    ) {
+      event.preventDefault();
+    }
+  });
+}
+
+function ListarPedidos() {
+  let opcoes = "";
+
+  if (typeof usuarios != "undefined") {
+    for (let i = 0; i < usuarios.length; i++) {
+      opcoes += `<option value="${usuarios[i].id}">${usuarios[i].nome} (${usuarios[i].email})</option>`;
+    }
+  }
+
+  return `
+    <div class="card">
+
+        <label>Filtrar por cliente:</label>
+        <select id="filtro-cliente">
+            <option value="">Todos os clientes</option>
+            ${opcoes}
+        </select>
+
+        <table class="tabela-pedidos">
+            <thead>
+                <tr>
+                    <th>Pedido</th>
+                    <th>Cliente</th>
+                    <th>Data</th>
+                    <th>Pagamento</th>
+                    <th>Total</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody id="corpo-pedidos"></tbody>
+        </table>
+
+        <p id="sem-pedidos" hidden>Nenhum pedido encontrado.</p>
+
+        <div class="ficha" id="ficha" hidden>
+
+            <span class="titulo">Pedido</span>
+            <p id="ped-id"></p>
+
+            <span class="titulo">Cliente</span>
+            <p id="ped-cliente"></p>
+
+            <span class="titulo">Data</span>
+            <p id="ped-data"></p>
+
+            <span class="titulo">Forma de pagamento</span>
+            <p id="ped-pagamento"></p>
+
+            <span class="titulo">Endereço de entrega</span>
+            <p id="ped-endereco"></p>
+
+            <span class="titulo">Itens</span>
+            <table class="tabela-pedidos">
+                <thead>
+                    <tr>
+                        <th>Produto</th>
+                        <th>Qtd.</th>
+                        <th>Preço un.</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody id="ped-itens"></tbody>
+            </table>
+
+            <span class="titulo">Total do pedido</span>
+            <p id="ped-total"></p>
+
+        </div>
+
+        <div class="barra-acoes">
+            <a href="index.php#produtos" class="btn-cancelar">Voltar</a>
+        </div>
+
+    </div>`;
+}
+
+function iniciarListarPedidos() {
+  const corpo = document.getElementById("corpo-pedidos");
+  const semPedidos = document.getElementById("sem-pedidos");
+  const ficha = document.getElementById("ficha");
+  const filtro = document.getElementById("filtro-cliente");
+
+  if (!corpo || !ficha || !filtro) {
+    return;
+  }
+
+  let lista = [];
+
+  if (typeof pedidos != "undefined") {
+    lista = pedidos;
+  }
+
+  // ALTERADO: agora devolve nome + email
+  function nomeCliente(pedido) {
+    if (pedido.email_cliente && pedido.cliente) {
+      return pedido.cliente + " (" + pedido.email_cliente + ")";
+    }
+
+    if (pedido.email_cliente) {
+      return pedido.email_cliente;
+    }
+
+    if (pedido.cliente) {
+      return pedido.cliente;
+    }
+
+    return "Usuário #" + pedido.usuario_id;
+  }
+
+  function mostrarPedido(pedido) {
+    let endereco = pedido.rua + ", " + pedido.numero;
+
+    if (pedido.complemento) {
+      endereco += " (" + pedido.complemento + ")";
+    }
+
+    endereco += " - " + pedido.bairro + ", " + pedido.cidade + "/" + pedido.estado;
+    endereco += " - CEP " + pedido.cep;
+
+    document.getElementById("ped-id").textContent = "#" + pedido.id;
+    document.getElementById("ped-cliente").textContent = nomeCliente(pedido);
+    document.getElementById("ped-data").textContent = formatarData(pedido.data_pedido);
+    document.getElementById("ped-pagamento").textContent = pedido.forma_pagamento;
+    document.getElementById("ped-endereco").textContent = endereco;
+    document.getElementById("ped-total").textContent = formatarPreco(totalPedido(pedido.id));
+
+    const corpoItens = document.getElementById("ped-itens");
+    corpoItens.innerHTML = "";
+
+    const itens = itensPed(pedido.id);
+
+    for (let i = 0; i < itens.length; i++) {
+      const subtotal = Number(itens[i].quantidade) * Number(itens[i].preco_uni);
+      const tr = document.createElement("tr");
+
+      let nomeProduto = "Produto #" + itens[i].produto_id;
+
+      if (itens[i].produto) {
+        nomeProduto = itens[i].produto;
+      }
+
+      tr.appendChild(criarCelula(nomeProduto));
+      tr.appendChild(criarCelula(itens[i].quantidade));
+      tr.appendChild(criarCelula(formatarPreco(itens[i].preco_uni)));
+      tr.appendChild(criarCelula(formatarPreco(subtotal)));
+      corpoItens.appendChild(tr);
+    }
+
+    ficha.hidden = false;
+    ficha.scrollIntoView({ behavior: "smooth" });
+  }
+
+  function fazerLista() {
+    corpo.innerHTML = "";
+    ficha.hidden = true;
+
+    let mostrados = 0;
+
+    for (let i = 0; i < lista.length; i++) {
+      const pedido = lista[i];
+
+      if (filtro.value != "" && String(pedido.usuario_id) != filtro.value) {
+        continue;
+      }
+
+      const tr = document.createElement("tr");
+
+      tr.appendChild(criarCelula("#" + pedido.id));
+      tr.appendChild(criarCelula(nomeCliente(pedido)));
+      tr.appendChild(criarCelula(formatarData(pedido.data_pedido)));
+      tr.appendChild(criarCelula(pedido.forma_pagamento));
+      tr.appendChild(criarCelula(formatarPreco(totalPedido(pedido.id))));
+
+      const td = document.createElement("td");
+      const botao = document.createElement("button");
+      botao.type = "button";
+      botao.textContent = "Ver itens";
+      botao.addEventListener("click", function () {
+        mostrarPedido(pedido);
+      });
+
+      td.appendChild(botao);
+      tr.appendChild(td);
+      corpo.appendChild(tr);
+      mostrados++;
+    }
+
+    semPedidos.hidden = mostrados > 0;
+  }
+
+  filtro.addEventListener("change", fazerLista);
+  fazerLista();
+}
+
+function formatarData(texto) {
+  if (!texto || String(texto).startsWith("0000")) {
+    return "—";
+  }
+
+  const partes = String(texto).split(" ");
+  const data = partes[0].split("-");
+  let resultado = data[2] + "/" + data[1] + "/" + data[0];
+
+  if (partes[1]) {
+    resultado += " " + partes[1].substring(0, 5);
+  }
+
+  return resultado;
+}
+
+function formatarPreco(valor) {
+  return "R$ " + Number(valor).toFixed(2).replace(".", ",");
+}
+
+function itensPed(idPedido) {
+  let resultado = [];
+
+  if (typeof itensPedido != "undefined") {
+    for (let i = 0; i < itensPedido.length; i++) {
+      if (String(itensPedido[i].pedido_id) == String(idPedido)) {
+        resultado.push(itensPedido[i]);
+      }
+    }
+  }
+
+  return resultado;
+}
+
+function totalPedido(idPedido) {
+  const itens = itensPed(idPedido);
+  let total = 0;
+
+  for (let i = 0; i < itens.length; i++) {
+    total += Number(itens[i].quantidade) * Number(itens[i].preco_uni);
+  }
+
+  return total;
+}
+
+function criarCelula(texto) {
+  const td = document.createElement("td");
+  td.textContent = texto;
+  return td;
 }
 
 const btnAdicionar = document.querySelector(".btn-adicionar");
@@ -428,22 +921,27 @@ btnExcluir.addEventListener("click", function () {
 
 btnCategorias.addEventListener("click", function () {
   marcarAtivo(btnCategorias);
-  conteudo.innerHTML = htmlVazio("Adicionar categorias");
+  conteudo.innerHTML = AdicionarCategoria();
+  iniciarimagem();
 });
 
 btnExcluirCat.addEventListener("click", function () {
   marcarAtivo(btnExcluirCat);
-  conteudo.innerHTML = htmlVazio("Excluir categorias");
+  conteudo.innerHTML = ExcluirCategoria();
+  iniciarExcluirCategoria();
 });
 
 btnAlterarCat.addEventListener("click", function () {
   marcarAtivo(btnAlterarCat);
-  conteudo.innerHTML = htmlVazio("Alterar categorias");
+  conteudo.innerHTML = AlterarCategoria();
+  iniciarAlterarCategoria();
+  iniciarimagem();
 });
 
 btnListarPed.addEventListener("click", function () {
   marcarAtivo(btnListarPed);
-  conteudo.innerHTML = htmlVazio("Listar pedidos");
+  conteudo.innerHTML = ListarPedidos();
+  iniciarListarPedidos();
 });
 
 function iniciarimagem() {
@@ -456,8 +954,7 @@ function iniciarimagem() {
     return;
   }
 
-  const tiposPermitidos = ["image/jpeg", "image/png", "image/webp"];
-  const limite = 2 * 1024 * 1024;
+  
 
   function liberarPrevia() {
     if (previa.src && previa.src.startsWith("blob:")) {
@@ -482,17 +979,6 @@ function iniciarimagem() {
       return;
     }
 
-    if (!tiposPermitidos.includes(arquivo.type)) {
-      alert("Use uma imagem PNG ou JPG.");
-      limpar();
-      return;
-    }
-
-    if (arquivo.size > limite) {
-      alert("A imagem deve ter até 2 MB.");
-      limpar();
-      return;
-    }
 
     liberarPrevia();
     nomeArquivo.textContent = arquivo.name;
