@@ -11,8 +11,8 @@ if ($token == '') {
     exit("Link inválido.");
 }
 
-$sql = "SELECT * FROM usuarios WHERE token_verificacao = '$token' AND token_expira > NOW() AND verificado = 0";
-$resultado = banco($server, $user, $password, $db, $sql);
+$sql_verefica = "SELECT * FROM usuarios WHERE token_verificacao = '$token' AND token_expira > NOW() AND verificado = 0";
+$resultado = banco($server, $user, $password, $db, $sql_verefica);
 
 if ($resultado->num_rows > 0) {
     $consulta = "UPDATE usuarios SET verificado = 1, token_verificacao = NULL, token_expira = NULL WHERE token_verificacao = '$token'";
