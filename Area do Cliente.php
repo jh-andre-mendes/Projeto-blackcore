@@ -47,7 +47,7 @@ if (!isset($_SESSION['usuario_email'])) {
                 echo $_SESSION['usuario_nome'];
             } else {
                  echo 'Cliente';
-            }?></h2>>
+            }?></h2>
 
             <p>Gerencie suas informações, pedidos e produtos da Blackcore.</p>
         </section>
@@ -58,7 +58,7 @@ if (!isset($_SESSION['usuario_email'])) {
             <div class="card">
                 <h3>Ver produtos</h3>
                 <p>Nossos produtos</p>
-                <a href="index.php#produtos">Ver Pedidos</a>
+                <a href="index.php#produtos">Ver produtos</a>
             </div>
 
             <div class="card">

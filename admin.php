@@ -92,8 +92,8 @@ while ($linha = $resultado->fetch_assoc()) {
       <button type="button" class="btn-alterar">Alterar produto</button>
       <button type="button" class="btn-excluir">Excluir produto</button>
       <button type="button" class="btn-categorias">Adicionar categorias</button>
-      <button type="button" class="btn-excluircat">Excluir categorias</button>
       <button type="button" class="btn-alterarcat">Alterar categorias</button>
+      <button type="button" class="btn-excluircat">Excluir categorias</button>
       <button type="button" class="btn-listarped">Listar pedidos</button>
     </div>
 
