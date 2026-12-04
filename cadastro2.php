@@ -40,7 +40,7 @@ if (isset($Cadastrar)) {
         exit();
     }
 
-    $token = "token";
+    $token = (string) random_int(100000, 999999);
 
     $consulta = "UPDATE usuarios SET email = '$email', senha = '$senha', verificado = 0, token_verificacao = '$token', token_expira = DATE_ADD(NOW(), INTERVAL 10 MINUTE) WHERE cpf = '$cpf'";
     banco($server, $user, $password, $db, $consulta);
