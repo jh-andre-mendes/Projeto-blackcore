@@ -23,7 +23,7 @@ function enviarEmailConfirmacao($emailDestino, $nome, $link) {
         $mail->isHTML(true);
         $mail->Subject = 'Confirme seu cadastro - Blackcore';
         $mail->Body = "
-            <h2>Olá, " . htmlspecialchars($nome) . "!</h2>
+            <h2>Olá, " . $nome . "!</h2>
             <p>Clique no botão abaixo para confirmar seu cadastro:</p>
             <a href='$link' style='background:#060c63;color:#fff;padding:12px 24px;
                text-decoration:none;border-radius:6px;display:inline-block'>

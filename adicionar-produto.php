@@ -110,7 +110,8 @@ if (isset($Adicionarproduto)) {
 
     echo "<script>alert('Produto cadastrado com sucesso!'); window.location.href='admin.php';</script>";
 
-} elseif (isset($Alterarproduto)) {
+}
+ elseif (isset($Alterarproduto)) {
 
     if (empty($nome) || empty($descricao_anuncio) || empty($descricao) || empty($preco) || empty($categoria) || empty($especificacoes)) {
         echo "<script>alert('Preencha todos os campos obrigatórios.'); window.history.back();</script>";
@@ -211,7 +212,8 @@ if (isset($Adicionarproduto)) {
 
     echo "<script>alert('Produto alterado com sucesso!'); window.location.href='admin.php';</script>";
 
-} elseif (isset($Excluirproduto)) {
+} 
+elseif (isset($Excluirproduto)) {
     $sql_verefica = "SELECT imagem FROM produtos WHERE id = $id";
     $resultado = banco($server, $user, $password, $db, $sql_verefica);
     $linha = $resultado->fetch_assoc();
@@ -234,7 +236,8 @@ if (isset($Adicionarproduto)) {
                 window.location.href = 'admin.php';
               </script>";
 
-}elseif (isset($Adicionarcategoria)) {
+}
+elseif (isset($Adicionarcategoria)) {
 
     if (empty($nome) || empty($descricao)) {
         echo "<script>alert('Preencha todos os campos obrigatórios.'); window.history.back();</script>";
@@ -313,7 +316,6 @@ if (isset($Adicionarproduto)) {
     $linha = $resultado->fetch_assoc();
     $id = (int) $linha['id'];
 
-    // Usa o nome da categoria como nome do arquivo
     $nomeArquivo = strtolower($nome);
     $nomeArquivo = str_replace(' ', '_', $nomeArquivo);
     $nomeArquivo = preg_replace('/[^a-z0-9_-]/', '', $nomeArquivo);
@@ -335,7 +337,8 @@ if (isset($Adicionarproduto)) {
 
     echo "<script>alert('Categoria adicionada com sucesso!'); window.location.href='admin.php';</script>";
 
-}elseif (isset($Alterarcategoria)) {
+}
+elseif (isset($Alterarcategoria)) {
 
     if (empty($nome) || empty($descricao)) {
         echo "<script>alert('Preencha todos os campos obrigatórios.'); window.history.back();</script>";
@@ -431,7 +434,8 @@ if (isset($Adicionarproduto)) {
 
     echo "<script>alert('Categoria alterada com sucesso!'); window.location.href='admin.php';</script>";
 
-}elseif (isset($Excluircategoria)) {
+}
+elseif (isset($Excluircategoria)) {
     $sql_verefica = "SELECT imagem FROM categoria WHERE id = $id";
     $resultado = banco($server, $user, $password, $db, $sql_verefica);
     $linha = $resultado->fetch_assoc();

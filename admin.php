@@ -25,7 +25,7 @@ $produtos = [];
 while ($linha = $resultado->fetch_assoc()) {
   $produtos[] = $linha;
 }
-// ALTERADO: adicionado u.email AS email_cliente
+
 $sql_verefica = "SELECT p.id, p.usuario_id, u.nome AS cliente, u.email AS email_cliente, p.data_pedido, p.forma_pagamento, p.estado, p.cidade, p.bairro, p.rua, p.numero, p.cep, p.complemento FROM pedidos p LEFT JOIN usuarios u ON u.id = p.usuario_id ORDER BY p.id DESC";
 $resultado = banco($server, $user, $password, $db, $sql_verefica);
 $pedidos = [];
@@ -40,7 +40,6 @@ while ($linha = $resultado->fetch_assoc()) {
   $itensPedido[] = $linha;
 }
 
-// ALTERADO: adicionado email
 $sql_verefica = "SELECT id, nome, email FROM usuarios ORDER BY nome";
 $resultado = banco($server, $user, $password, $db, $sql_verefica);
 $usuarios = [];
