@@ -224,7 +224,7 @@ function Excluir() {
 
   return `
     <div class="card">
-        <form id="form-excluir" action="excluir-produto.php" method="POST">
+        <form id="form-excluir" action="adicionar-produto.php" method="POST">
 
             <label>Escolha o produto para excluir:</label>
             <select id="excluir-produto" name="id" required>
@@ -309,9 +309,9 @@ function iniciarExcluir() {
 
     let valorPreco = 0;
 
-    if (produto.preco !== undefined && produto.preco !== null) {
+    if (produto.preco != undefined && produto.preco != null) {
       valorPreco = produto.preco;
-    } else if (produto.preço !== undefined && produto.preço !== null) {
+    } else if (produto.preço != undefined && produto.preço != null) {
       valorPreco = produto.preço;
     }
 
@@ -339,7 +339,7 @@ function iniciarExcluir() {
 
     for (let i = 0; i < partes.length; i++) {
       let itemLimpo = partes[i].trim();
-      if (itemLimpo !== "") {
+      if (itemLimpo != "") {
         specs.push(itemLimpo);
       }
     }
@@ -384,7 +384,7 @@ function iniciarExcluir() {
 function AdicionarCategoria() {
   return `
     <div class="card">
-        <form id="form-categoria" action="adicionar-categoria.php" method="POST" enctype="multipart/form-data">
+        <form id="form-categoria" action="adicionar-produto.php" method="POST" enctype="multipart/form-data">
 
             <label>Nome da Categoria:</label>
             <input type="text" id="nome" name="nome" maxlength="60" placeholder="Ex.: Periféricos">
@@ -434,7 +434,7 @@ function AlterarCategoria() {
             ${opcoes}
         </select>
 
-        <form id="form-alterar-categoria" action="alterar-categoria.php" method="POST" enctype="multipart/form-data" hidden>
+        <form id="form-alterar-categoria" action="adicionar-produto.php" method="POST" enctype="multipart/form-data" hidden>
 
             <input type="hidden" id="id" name="id">
 
@@ -532,7 +532,7 @@ function ExcluirCategoria() {
 
   return `
     <div class="card">
-        <form id="form-excluir-categoria" action="excluir-categoria.php" method="POST">
+        <form id="form-excluir-categoria" action="adicionar-produto.php" method="POST">
 
             <label>Escolha a categoria para excluir:</label>
             <select id="excluir-categoria" name="id" required>
