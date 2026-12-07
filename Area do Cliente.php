@@ -7,12 +7,12 @@ if (!isset($_SESSION['usuario_email'])) {
     header("Location: index.php");
     exit;
 }
-    $email = $_SESSION['usuario_email'];
-    $sql_verifica =("SELECT id FROM usuarios WHERE email = '$email'");
-    $resultado = banco($server, $user, $password, $db, $sql_verifica);
-    $linha = $resultado->fetch_assoc();
-    $id_cliente = (int) $linha['id'];
-    
+$email = $_SESSION['usuario_email'];
+$sql_verifica = ("SELECT id FROM usuarios WHERE email = '$email'");
+$resultado = banco($server, $user, $password, $db, $sql_verifica);
+$linha = $resultado->fetch_assoc();
+$id_cliente = (int) $linha['id'];
+
 ?>
 
 
@@ -36,18 +36,20 @@ if (!isset($_SESSION['usuario_email'])) {
             <img src="Imagens/logo.png" alt="Logo Blackcore">
         </a>
         <h1>Blackcore | Área do Cliente</h1>
-
-        <a href="logout.php" class="btn-sair">Logout</a>
+        <div class="botoes-topo">
+            <a href="index.php" class="btn-sair">Voltar</a>
+            <a href="logout.php" class="btn-sair">Logout</a>
+        </div>
     </header>
 
     <main class="container">
 
         <section class="boas-vindas">
             <h2>Bem-vindo(a), <?php if (isset($_SESSION['usuario_nome'])) {
-                echo $_SESSION['usuario_nome'];
-            } else {
-                 echo 'Cliente';
-            }?></h2>
+                                    echo $_SESSION['usuario_nome'];
+                                } else {
+                                    echo 'Cliente';
+                                } ?></h2>
 
             <p>Gerencie suas informações, pedidos e produtos da Blackcore.</p>
         </section>
@@ -80,13 +82,13 @@ if (!isset($_SESSION['usuario_email'])) {
             </div>
 
 
-            <?php if  ($id_cliente == 1){
+            <?php if ($id_cliente == 1) {
                 echo '<div class="card">';
-                    echo '<h3>Administração</h3>';
-                    echo '<p>Adicionar produtos e gerenciar o sistema.</p>';
-                    echo '<a href="admin.php">Acessar Admin</a>';
+                echo '<h3>Administração</h3>';
+                echo '<p>Adicionar produtos e gerenciar o sistema.</p>';
+                echo '<a href="admin.php">Acessar Admin</a>';
                 echo '</div>';
-            } 
+            }
             ?>
 
         </section>

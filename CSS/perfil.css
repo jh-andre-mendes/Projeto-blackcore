@@ -1,11 +1,11 @@
-
 :root {
     --azul: #3A6EA5;
     --azul-escuro: #1E3A5F;
     --azul-claro: #EAF2FB;
     --branco: #ffffff;
     --cinza: #f4f6f9;
-    --sombra: rgba(0, 0, 0, 0.15);
+    --borda: #dfe4ec;
+    --raio: 12px;
 }
 
 * {
@@ -27,7 +27,7 @@ header {
     justify-content: space-between;
     align-items: center;
     padding: 0px 40px;
-    box-shadow: 0 2px 8px var(--sombra);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     position: fixed;
     top: 0;
     z-index: 10;
@@ -44,7 +44,7 @@ header img:hover {
 }
 
 header .btn-sair {
-    background: rgba(255,255,255,0.15);
+    background: rgba(255, 255, 255, 0.15);
     color: var(--branco);
     padding: 10px 20px;
     border-radius: 8px;
@@ -54,92 +54,228 @@ header .btn-sair {
 }
 
 header .btn-sair:hover {
-    background: rgba(255,255,255,0.35);
+    background: rgba(255, 255, 255, 0.35);
 }
 
 .container {
-    max-width: 1000px;
-    margin: 50px auto;
+    max-width: 90%;
+    margin: 110px auto 40px;
     padding: 0 20px;
 }
 
-.container h2 {
-    text-align: center;
-    color: var(--azul-escuro);
-    font-size: 2.2em;
-    margin-bottom: 40px;
-    position: relative;
+.perfil-usuario {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 24px;
+    align-items: start;
 }
 
-.container h2::after {
-    content: "";
-    display: block;
-    width: 80px;
-    height: 4px;
-    background: var(--azul);
-    margin: 12px auto 0;
-    border-radius: 2px;
-}
-
-.perfil-grid {
-    display: flex;
-    justify-content: center;
-}
-
-.perfil-grid .card {
+.perfil-container {
     background: var(--branco);
-    width: 450px;
-    padding: 40px 35px;
     border-radius: 16px;
-    box-shadow: 0 8px 25px var(--sombra);
-    transition: 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
 }
 
-.perfil-grid .card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+.usuario-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 30px 20px 24px;
+    text-align: center;
+    border-bottom: 1px solid var(--borda);
 }
 
-.perfil-grid label {
+.usuario-card strong {
+    font-size: 1.25rem;
+    color: var(--azul-escuro);
+}
+
+.avatar {
+    position: relative;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4a7fc1, var(--azul));
+    color: var(--branco);
+    font-size: 2rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 6px;
+    cursor: pointer;
+}
+.avatar.sem-foto img {
+    width: 65%;
+    height: 65%;
+    border-radius: 0;
+    object-fit: contain;
+}
+.avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.avatar-camera {
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    width: 30px;
+    height: 30px;
+    background: var(--branco);
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    transition: 0.2s;
+}
+
+.avatar:hover .avatar-camera {
+    transform: scale(1.1);
+}
+.menu-lateral {
+    display: flex;
+    flex-direction: column;
+    font-size: 18px;
+    padding: 10px;
+    gap: 4px;
+}
+
+.menu-lateral a {
+    padding: 12px 14px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.menu-lateral a:hover {
+    background: var(--cinza);
+}
+
+.menu-lateral a.ativo {
+    background: var(--azul-claro);
+    color: var(--azul);
+    font-weight: 600;
+}
+
+#sair {
+    color: rgb(136, 22, 22)  ;
+}
+
+.perfil-conteudo {
+    background: var(--branco);
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    padding: 32px 36px;
+}
+
+.perfil-conteudo h2 {
+    font-size: 1.5rem;
+    color: #1a2233;
+    text-align: left;
+    margin-bottom: 4px;
+}
+
+.subtitulo {
+    color: #6b7a90;
+    margin-bottom: 28px;
+    font-size: 0.95rem;
+}
+
+.perfil-conteudo h3 {
+    font-size: 1.05rem;
+    color: var(--azul-escuro);
+    margin: 28px 0 4px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 20px;
+}
+.nome-campo{
+    grid-column: 1 / 3;
+}
+.nome-campo label,
+.cpf-campo label {
     display: block;
     margin-top: 18px;
+    font-size: 0.9rem;
     font-weight: 600;
-    color: var(--azul-escuro);
+    color: #1a2233;
 }
 
-.perfil-grid input {
+.nome-campo input,
+.cpf-campo input {
     width: 100%;
-    padding: 14px;
+    padding: 13px 14px;
     margin-top: 6px;
-    border-radius: 10px;
-    border: 1px solid #ccc;
-    font-size: 15px;
-    transition: 0.3s;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: 0.2s;
+}
+.cpf-campo input {
+    background-color: #f0f0f0;
+    cursor: not-allowed;
+}
+.cpf-campo input:focus {
+    cursor: not-allowed;
+    outline: none;
+}
+.campo label {
+    display: block;
+    margin-top: 18px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1a2233;
 }
 
-.perfil-grid input:focus {
+.campo input {
+    width: 100%;
+    padding: 13px 14px;
+    margin-top: 6px;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: 0.2s;
+}
+
+.campo input:focus {
     border-color: var(--azul);
     outline: none;
-    box-shadow: 0 0 8px rgba(58,110,165,0.3);
+    box-shadow: 0 0 0 3px rgba(58, 110, 165, 0.15);
 }
 
-.perfil-grid button {
-    width: 100%;
-    margin-top: 25px;
+.perfil-conteudo button {
+    margin-top: 32px;
     background: var(--azul);
     color: var(--branco);
     border: none;
-    padding: 15px;
-    border-radius: 10px;
-    font-size: 16px;
+    padding: 13px 28px;
+    border-radius: var(--raio);
+    font-size: 0.95rem;
     font-weight: 600;
     cursor: pointer;
-    transition: 0.3s;
+    transition: 0.2s;
 }
 
-.perfil-grid button:hover {
+.perfil-conteudo button:hover {
     background: var(--azul-escuro);
-    transform: scale(1.03);
 }
 
 .msg {
@@ -151,13 +287,7 @@ header .btn-sair:hover {
     text-align: center;
     margin-bottom: 20px;
     font-weight: 600;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    animation: slideIn 0.5s ease-out;
-}
-
-@keyframes slideIn {
-    from { transform: translateY(-20px); opacity: 0; }
-    to { transform: translateY(0); opacity: 1; }
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
 footer {
@@ -169,17 +299,4 @@ footer {
 
 footer p {
     opacity: 0.9;
-}
-
-@media (max-width: 500px) {
-    .perfil-grid .card {
-        width: 100%;
-        padding: 30px 20px;
-    }
-
-    header {
-        flex-direction: column;
-        text-align: center;
-        gap: 10px;
-    }
 }
