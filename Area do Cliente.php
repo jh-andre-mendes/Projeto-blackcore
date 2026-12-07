@@ -73,6 +73,13 @@ if (!isset($_SESSION['usuario_email'])) {
                 <a href="Perfil.php">Ver Perfil</a>
             </div>
 
+            <div class="card">
+                <h3>Meus Pedidos</h3>
+                <p>Veja seus pedidos.</p>
+                <a href="Meuspedido.php">Ver Pedidos</a>
+            </div>
+
+
             <?php if  ($id_cliente == 1){
                 echo '<div class="card">';
                     echo '<h3>Administração</h3>';

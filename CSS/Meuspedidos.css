@@ -1,0 +1,272 @@
+:root {
+  --azul: #3a6ea5;
+  --azul-escuro: #1e3a5f;
+  --azul-claro: #eaf2fb;
+  --branco: #ffffff;
+  --cinza: #f5f7fa;
+  --sombra: rgba(0, 0, 0, 0.15);
+  --azul-neon: #4a8fff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+  background: var(--cinza);
+  color: #333;
+  scroll-behavior: smooth;
+  margin: 0;
+}
+
+button {
+  cursor: pointer;
+}
+
+header {
+  background-image: url("../Imagens/banner principal.png");
+  color: var(--branco);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 60px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 8px var(--sombra);
+}
+
+header img {
+  width: 90px;
+  transition: 0.3s;
+}
+
+header img:hover {
+  transform: scale(1.05);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  font-weight: bold;
+}
+
+nav a {
+  color: var(--branco);
+  text-decoration: none;
+  margin-left: 25px;
+  font-weight: bold;
+  transition: 0.3s;
+  font-size: larger;
+}
+
+nav a:hover {
+  color: var(--azul-neon);
+  transform: scale(1.1);
+  filter: brightness(1.2);
+}
+
+.login {
+  margin-left: 450px;
+}
+
+.menu-usuario {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-left: 450px;
+}
+.menu-usuario .avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.menu-usuario .avatar:hover {
+  transform: scale(1.1);
+  filter: brightness(1.2);
+}
+
+main {
+  background: #f5f7fa;
+  color: #000000;
+  padding: 0 30px 30px;
+}
+
+.titulo {
+  font-size: 40px;
+  padding: 20px 0;
+  font-weight: bold;
+  text-align: left;
+  color: var(--azul-escuro);
+  margin-bottom: 10px;
+}
+
+.semi-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 20px 0;
+  padding: 16px 20px;
+  background: var(--branco);
+  border: 1px solid #d9dde0;
+  border-radius: 15px;
+  box-shadow: 0 2px 10px var(--sombra);
+}
+.buscar {
+  display: flex;
+  position: relative;
+  align-items: center;
+  flex: 1;
+  min-width: 240px;
+  height: auto;
+  margin-left: 0;
+}
+
+.buscar input[type="text"] {
+  width: 100%;
+  font-size: 15px;
+  padding: 11px 16px;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  background: var(--branco);
+  color: #1e293b;
+  outline: none;
+  margin: 0;
+  box-sizing: border-box;
+  transition: 0.3s;
+}
+
+.buscar input[type="text"]:focus {
+  width: 100%;
+  border-color: var(--azul);
+  box-shadow: 0 0 0 3px rgba(58, 110, 165, 0.15);
+}
+
+.buscar input[type="text"]:focus {
+  width: 100%;
+  border-color: var(--azul);
+  box-shadow: 0 0 5px rgba(58, 110, 165, 0.4);
+}
+#categoria {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 5px;
+  height: 40px;
+  border: 1.5px solid #cbd5e1;
+  font-size: 18px;
+  color: #475569;
+  padding: 0 10px;
+}
+#periodo {
+  display: flex;
+  border-radius: 5px;
+  height: 40px;
+  align-items: center;
+  gap: 10px;
+  border: 1.5px solid #cbd5e1;
+  font-size: 18px;
+  color: #475569;
+  padding: 0 10px;
+}
+#periodo:focus {
+  border-color: var(--azul);
+  box-shadow: 0 0 0 3px rgba(58, 110, 165, 0.15);
+}
+input[type="date"] {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  background-color: var(--branco);
+  color: #1e293b;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+input[type="date"]:focus {
+  border-color: var(--azul);
+  box-shadow: 0 0 0 3px rgba(58, 110, 165, 0.15);
+}
+
+.card {
+  background: var(--branco);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 10px var(--sombra);
+}
+
+.item-pedido {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.item-pedido:last-child {
+  border-bottom: none;
+}
+
+.item-pedido img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--cinza);
+}
+
+.item-pedido .info {
+  flex: 1;
+}
+
+.item-pedido .info h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #111;
+  margin-bottom: 4px;
+}
+
+.item-pedido .info p {
+  font-size: 13px;
+  color: #666;
+}
+
+.item-pedido .info small {
+  font-size: 12px;
+  color: #999;
+}
+
+.item-pedido .acoes {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.btn-link {
+  color: var(--azul);
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.btn-link:hover {
+  text-decoration: underline;
+}
+
+.vazio {
+  text-align: center;
+  color: #666;
+  padding: 20px 0;
+}
+
+
